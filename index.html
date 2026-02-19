@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة فضائية أسطورية ❤️</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(ellipse at bottom, #0b0c36 0%, #000 100%);
+    color: #fff;
+    height:100vh;
+}
+
+/* نجوم وشهب */
+.star, .shooting-star{
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+.star{
+    width:2px;
+    height:2px;
+    opacity:0.8;
+}
+.shooting-star{
+    width:2px;
+    height:100px;
+    background: linear-gradient(white, transparent);
+    transform: rotate(-45deg);
+    animation:shoot linear infinite;
+}
+@keyframes shoot{
+    0%{transform: translateX(0) translateY(0) rotate(-45deg);}
+    100%{transform: translateX(-1000px) translateY(500px) rotate(-45deg);}
+}
+
+/* الظرف */
+#envelope{
+    font-size:120px;
+    cursor:pointer;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition:0.5s;
+}
+
+/* الرسالة */
+#content{
+    display:none;
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align:center;
+}
+
+.heart{
+    font-size:80px;
+    animation:beat 1s infinite;
+}
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+    100%{transform:scale(1);}
+}
+
+.message{
+    font-size:32px;
+    font-weight:bold;
+    color:#ff66cc;
+    margin-top:20px;
+    animation:colorchange 3s infinite alternate;
+}
+@keyframes colorchange{
+    0%{color:#ff66cc;}
+    25%{color:#66ffcc;}
+    50%{color:#66ccff;}
+    75%{color:#ffcc66;}
+    100%{color:#ff66cc;}
+}
+
+/* ورود */
+.flower{
+    font-size:50px;
+    animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+    0%{transform: translateY(0);}
+    50%{transform: translateY(-30px);}
+    100%{transform: translateY(0);}
+}
+
+/* رائد فضاء */
+#astronaut{
+    position: absolute;
+    width:80px;
+    bottom:10%;
+    left:-100px;
+    animation:fly 20s linear infinite;
+}
+@keyframes fly{
+    0%{left:-100px; bottom:10%;}
+    50%{left:50%; bottom:60%;}
+    100%{left:110%; bottom:20%;}
+}
+
+/* كواكب */
+.planet{
+    position:absolute;
+    border-radius:50%;
+    opacity:0.8;
+    animation:rotate 60s linear infinite;
+}
+@keyframes rotate{
+    from{transform: rotate(0deg);}
+    to{transform: rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- الظرف -->
+<div id="envelope" onclick="openLetter()">✉️</div>
+
+<!-- الرسالة -->
+<div id="content">
+    <div class="heart">❤️</div>
+    <div class="message" id="msg">رمضان كريم يا احلا حبيبة بالدنيا كلها💋♥️</div>
+    <div style="margin-top:20px;">
+        <span class="flower">🌹</span>
+        <span class="flower">🌺</span>
+        <span class="flower">🌷</span>
+        <span class="flower">🌸</span>
+    </div>
+</div>
+
+<!-- رائد فضاء -->
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Astronaut.svg" id="astronaut" alt="astronaut">
+
+<!-- كواكب -->
+<div class="planet" style="width:60px; height:60px; background: #ff6666; top:20%; left:70%;"></div>
+<div class="planet" style="width:40px; height:40px; background: #66ccff; top:50%; left:30%;"></div>
+<div class="planet" style="width:50px; height:50px; background: #ffcc66; top:70%; left:60%;"></div>
+
+<script>
+// نجوم عشوائية
+for(let i=0;i<100;i++){
+    let star = document.createElement('div');
+    star.className='star';
+    star.style.width = Math.random()*3 + 1 +'px';
+    star.style.height = star.style.width;
+    star.style.top = Math.random()*100 + '%';
+    star.style.left = Math.random()*100 + '%';
+    document.body.appendChild(star);
+}
+
+// شهب عشوائية
+for(let i=0;i<5;i++){
+    let s = document.createElement('div');
+    s.className='shooting-star';
+    s.style.top = Math.random()*50 + '%';
+    s.style.left = Math.random()*100 + '%';
+    s.style.animationDuration = (Math.random()*3+2)+'s';
+    document.body.appendChild(s);
+}
+
+// فتح الظرف
+function openLetter(){
+    document.getElementById("envelope").style.display="none";
+    document.getElementById("content").style.display="block";
+    
+    // رسائل متغيرة
+    let messages = ["رمضان كريم يا احلا حبيبة بالدنيا كلها💋♥️",
+        "أنت نجمة حياتي 🌟",
+        "أحبك أكثر من كل شيء 💖",
+        "جمالك يشبه عنقود لانيكيا العظيم، يضيء قلبي ✨"
+    ];
+    let msgEl = document.getElementById('msg');
+    let index=0;
+    setInterval(()=>{
+        index = (index+1)%messages.length;
+        msgEl.textContent = messages[index];
+    },3000);
+}
+</script>
+
+</body>
+</html>
